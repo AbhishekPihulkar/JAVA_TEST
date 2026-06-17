@@ -18,8 +18,8 @@ RUN ./mvnw dependency:go-offline
 # Copy source code
 COPY src ./src
 
-# Build the application
-RUN ./mvnw clean package -DskipTests
+# Build the application (skip tests completely)
+RUN ./mvnw clean package -DskipTests -Dmaven.test.skip=true
 
 # Stage 2: Runtime
 FROM eclipse-temurin:21-jre-alpine
